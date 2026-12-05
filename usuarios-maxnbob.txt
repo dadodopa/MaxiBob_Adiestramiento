@@ -1,0 +1,26 @@
+MaxNBob — cuentas del volcado de usuarios
+Contraseñas originales: no disponibles en el volcado (solo contiene hashes bcrypt).
+
+Correo | Rol
+prueba@maxnbob.test | dueno
+adiestrador01@demo.maxnbob.test | adiestrador
+adiestrador02@demo.maxnbob.test | adiestrador dueno
+adiestrador03@demo.maxnbob.test | adiestrador
+adiestrador04@demo.maxnbob.test | adiestrador
+adiestrador05@demo.maxnbob.test | adiestrador
+adiestrador06@demo.maxnbob.test | adiestrador
+adiestrador07@demo.maxnbob.test | adiestrador
+adiestrador08@demo.maxnbob.test | adiestrador
+dueno01@demo.maxnbob.test | dueno
+dueno02@demo.maxnbob.test | dueno
+dueno03@demo.maxnbob.test | dueno
+dueno04@demo.maxnbob.test | dueno
+dueno05@demo.maxnbob.test | dueno
+dueno06@demo.maxnbob.test | dueno
+dueno07@demo.maxnbob.test | dueno
+dueno08@demo.maxnbob.test | dueno
+dueno09@demo.maxnbob.test | dueno
+dueno10@demo.maxnbob.test | dueno
+dueno11@demo.maxnbob.test | dueno
+dueno12@demo.maxnbob.test | dueno
+mirar adiestrador02 que tiene clases el 11

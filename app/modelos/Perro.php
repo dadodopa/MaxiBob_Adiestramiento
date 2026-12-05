@@ -1,6 +1,83 @@
 <?php
 class Perro
 {
+    public const RAZAS = [
+        'Mestizo',
+        'Akita inu',
+        'Alaskan malamute',
+        'American Staffordshire terrier',
+        'Basenji',
+        'Basset hound',
+        'Beagle',
+        'Bichón frisé',
+        'Bichón habanero',
+        'Bichón maltés',
+        'Border collie',
+        'Boston terrier',
+        'Bóxer',
+        'Braco de Weimar',
+        'Bulldog americano',
+        'Bulldog francés',
+        'Bulldog inglés',
+        'Bull terrier',
+        'Caniche',
+        'Cane corso',
+        'Carlino',
+        'Cavalier King Charles spaniel',
+        'Chihuahua',
+        'Chow chow',
+        'Cocker spaniel americano',
+        'Cocker spaniel inglés',
+        'Collie',
+        'Corgi galés de Cardigan',
+        'Corgi galés de Pembroke',
+        'Dálmata',
+        'Dóberman',
+        'Dogo argentino',
+        'Fox terrier',
+        'Galgo español',
+        'Golden retriever',
+        'Gran danés',
+        'Husky siberiano',
+        'Jack Russell terrier',
+        'Labrador retriever',
+        'Lhasa apso',
+        'Mastín español',
+        'Mastín del Pirineo',
+        'Papillón',
+        'Pastor alemán',
+        'Pastor australiano',
+        'Pastor belga malinois',
+        'Pastor catalán',
+        'Pastor de Shetland',
+        'Pastor vasco',
+        'Pekinés',
+        'Perro de agua español',
+        'Pinscher miniatura',
+        'Podenco andaluz',
+        'Podenco canario',
+        'Podenco ibicenco',
+        'Pomerania',
+        'Presa canario',
+        'Ratonero bodeguero andaluz',
+        'Rottweiler',
+        'San bernardo',
+        'Samoyedo',
+        'Schnauzer',
+        'Schnauzer miniatura',
+        'Setter inglés',
+        'Shar pei',
+        'Shiba inu',
+        'Shih tzu',
+        'Staffordshire bull terrier',
+        'Teckel',
+        'Terranova',
+        'West Highland white terrier',
+        'Whippet',
+        'Yorkshire terrier',
+        'Otra raza',
+    ];
+
     public function __construct(
         public readonly int $usuarioId,
         public readonly string $nombre,
@@ -9,6 +86,18 @@ class Perro
         public readonly ?int $id = null
     ) {
     }
+
+    public function guardarNuevo(): int
+    {
+        $conexion = Conexion::obtener();
+        $consulta = $conexion->prepare(
+            'INSERT INTO perros (usuario_id, nombre, raza, fecha_nacimiento) VALUES (?, ?, ?, ?)'
+        );
+        $consulta->execute([$this->usuarioId, $this->nombre, $this->raza, $this->fechaNacimiento]);
+
+        return (int) $conexion->lastInsertId();
+    }
+
     /** @return list<Perro> */
     public function obtenerPerroDuenoID(): array
     {

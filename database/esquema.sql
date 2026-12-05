@@ -1,7 +1,7 @@
 -- CanEduca · base de datos mínima (MVP)
 -- Compatible con MySQL 8.0.16+ / InnoDB / utf8mb4.
 -- 7 tablas: usuarios, perros, servicios, horarios, reservas, razas, articulos.
--- El cuestionario fijo (actividad, experiencia, vivienda) se define en PHP.
+-- Las preguntas del cuestionario se definen en PHP.
 -- Los resultados se calculan al instante; no es obligatorio almacenarlos.
 
 CREATE DATABASE IF NOT EXISTS maxnbob
@@ -14,7 +14,8 @@ CREATE TABLE usuarios (
   email VARCHAR(150) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   rol ENUM('dueno','adiestrador') NOT NULL DEFAULT 'dueno',
-  ciudad VARCHAR(100) NULL
+  ciudad VARCHAR(100) NULL,
+  provincia VARCHAR(100) NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE perros (

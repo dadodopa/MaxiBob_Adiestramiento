@@ -2,6 +2,13 @@
 $sesionIniciada = isset($_SESSION['usuario_id'], $_SESSION['usuario_nombre']);
 
 if ($sesionIniciada) {
+    $rolUsuario = $_SESSION['usuario_rol'] ?? null;
+    $rutasMenu = match ($rolUsuario) {
+        'dueno' => ['inicio', 'servicios', 'cuestionario', 'mis-reservas', 'mis-perros'],
+        'adiestrador' => ['clientes', 'clases'],
+        default => ['inicio'],
+    };
+
     $nombreCuenta = $_SESSION['usuario_nombre'];
     $partesNombre = preg_split('/\s+/u', $nombreCuenta, -1, PREG_SPLIT_NO_EMPTY) ?: [];
     $iniciales = mb_substr($partesNombre[0] ?? '', 0, 1, 'UTF-8');
@@ -9,21 +16,22 @@ if ($sesionIniciada) {
         $iniciales .= mb_substr(end($partesNombre), 0, 1, 'UTF-8');
     }
     $iniciales = mb_strtoupper($iniciales ?: '?', 'UTF-8');
-    $rolCuenta = match ($_SESSION['usuario_rol'] ?? null) {
+    $rolCuenta = match ($rolUsuario) {
         'adiestrador' => 'Adiestrador',
         'dueno' => 'Dueño',
         default => null,
     };
+} else {
+    $rutasMenu = ['inicio', 'login', 'registro'];
 }
 ?>
 <nav aria-label="Navegación principal">
     <ul class="nav-menu">
-        <?php foreach ($rutas as $clave => [$etiqueta]): ?>
-            <?php if ($sesionIniciada && in_array($clave, ['login', 'registro'], true)) continue; ?>
+        <?php foreach ($rutasMenu as $clave): ?>
             <li>
                 <a class="nav-link" href="<?= $clave === 'inicio' ? './' : '?pagina=' . rawurlencode($clave) ?>"
                     <?= $clave === $pagina ? 'aria-current="page"' : '' ?>>
-                    <?= htmlspecialchars($etiqueta, ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars($rutas[$clave][0], ENT_QUOTES, 'UTF-8') ?>
                 </a>
             </li>
         <?php endforeach; ?>
@@ -42,14 +50,24 @@ if ($sesionIniciada) {
                         </span>
                         <img class="nav-account__chevron" src="assets/icons/blanco/chevron-down.svg" alt="">
                     </summary>
-                    <form class="nav-account-menu__panel" method="post" action="./">
-                        <input type="hidden" name="accion" value="cerrar-sesion">
-                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
-                        <button class="nav-account-menu__logout" type="submit">
-                            <img src="assets/icons/verde/log-out.svg" alt="">
-                            Cerrar sesión
-                        </button>
-                    </form>
+                    <div class="nav-account-menu__panel">
+                        <a class="nav-account-menu__item" href="?pagina=perfil" <?= $pagina === 'perfil' ? 'aria-current="page"' : '' ?>>
+                            <img src="assets/icons/verde/user-round.svg" alt="">
+                            Ver perfil
+                        </a>
+                        <a class="nav-account-menu__item" href="?pagina=editar-perfil" <?= $pagina === 'editar-perfil' ? 'aria-current="page"' : '' ?>>
+                            <img src="assets/icons/verde/pencil.svg" alt="">
+                            Editar perfil
+                        </a>
+                        <form method="post" action="./">
+                            <input type="hidden" name="accion" value="cerrar-sesion">
+                            <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf_logout'], ENT_QUOTES, 'UTF-8') ?>">
+                            <button class="nav-account-menu__item" type="submit">
+                                <img src="assets/icons/verde/log-out.svg" alt="">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    </div>
                 </details>
             </li>
         <?php endif; ?>

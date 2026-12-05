@@ -778,6 +778,7 @@ hr { border: 0; border-top: 1px solid var(--color-border); }
 /* Panel del propietario: tarjetas de mascotas y reservas */
 .pet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pet-card { display: flex; gap: 12px; min-width: 0; padding: 9px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: #fffefa; }
+.pet-card:target { border-color: var(--color-primary); }
 .pet-card__photo { width: 46%; min-width: 88px; max-width: 170px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-sm); }
 .pet-card__icon { flex: 0 0 auto; width: 56px; height: 56px; padding: 12px; border-radius: var(--radius-sm); background: var(--color-surface-sage); }
 .pet-card__body { min-width: 0; padding: 5px 0; }
@@ -785,6 +786,9 @@ hr { border: 0; border-top: 1px solid var(--color-border); }
 .pet-card__breed { margin-bottom: 10px; color: var(--color-text-muted); font-size: 0.83rem; }
 .pet-card__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .pet-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pet-create { max-width: 38rem; }
+.pet-create .btn { justify-self: start; }
+.pet-create .form-error { margin: 0; }
 .reservation-list { display: grid; gap: 9px; }
 .reservation-item { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: #fffcf8; }
 .reservation-item__avatar { width: 43px; height: 43px; flex: 0 0 auto; border-radius: var(--radius-sm); object-fit: cover; }
@@ -1132,8 +1136,9 @@ hr { border: 0; border-top: 1px solid var(--color-border); }
   background: var(--color-white);
   box-shadow: 0 4px 16px rgba(13, 50, 34, 0.2);
 }
-.nav-account-menu__logout {
+.nav-account-menu__item {
   display: flex;
+  width: 100%;
   align-items: center;
   gap: 8px;
   min-height: 44px;
@@ -1142,12 +1147,15 @@ hr { border: 0; border-top: 1px solid var(--color-border); }
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-primary-deep);
+  font: inherit;
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 }
-.nav-account-menu__logout:hover,
-.nav-account-menu__logout:focus-visible { background: var(--color-cream); }
-.nav-account-menu__logout img { width: 18px; height: 18px; }
+.nav-account-menu__item:hover,
+.nav-account-menu__item:focus-visible,
+.nav-account-menu__item[aria-current="page"] { background: var(--color-cream); }
+.nav-account-menu__item img { width: 18px; height: 18px; }
 @media (max-width: 600px) {
   .nav-account-menu__panel { inset-inline: 0 auto; }
 }
@@ -1178,6 +1186,9 @@ hr { border: 0; border-top: 1px solid var(--color-border); }
 .login-panel .form-error {
   margin-bottom: 12px;
 }
+
+.perfil-datos { margin: 0 0 var(--space-4); }
+.perfil-datos dd { margin: 0; overflow-wrap: anywhere; }
 
 .error-page {
   display: grid;
